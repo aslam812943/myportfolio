@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowDownRight } from "lucide-react";
+import styles from "@/components/hero-title.module.css";
+import { ArrowDownRight, MousePointer2 } from "lucide-react";
 import { BuildAnatomy } from "@/components/build-anatomy";
 import { AnatomyEntrance } from "@/components/anatomy-entrance";
 import { BuildJourney } from "@/components/build-journey";
@@ -33,7 +33,24 @@ export default function Home() {
           <div className="idea-motif" aria-hidden="true"><i /><i /><i /><i /></div>
           <div className="hero-meta"><ChapterLabel number="00">THE BEGINNING</ChapterLabel><span>PORTFOLIO / 2026<br />MUHAMMAD ASLAM</span></div>
           <div className="hero-copy">
-            <div className="headline-mask"><h1 id="hero-title">HI, I&apos;M <em>ASLAM.</em><br /><span className="hero-job-title">FULL STACK DEVELOPER.</span></h1></div>
+            <div className="headline-mask">
+              <h1 id="hero-title">
+                HI, I&apos;M <em>ASLAM.</em><br />
+                <span className="hero-job-title">
+                  <span className={styles.word}>
+                    <span className={styles.code}>FULL STACK</span>
+                    <span className={styles.design} aria-hidden="true">
+                      CREATIVE <span className={styles.selection}>UI<MousePointer2 aria-hidden="true" /></span>
+                    </span>
+                  </span>{" "}
+                  <span className={styles.word}>
+                    <span className={styles.code}>DEVELOPER.</span>
+                    <span className={styles.design} aria-hidden="true">DESIGNER.</span>
+                  </span>
+                </span>
+                <span className="sr-only"> Creative UI designer.</span>
+              </h1>
+            </div>
           </div>
           <div className="hero-bottom">
             <p className="hero-role">Software Engineer.<br />Creative Thinker.<br />Always Building.</p>
@@ -48,11 +65,7 @@ export default function Home() {
 
         <CuriosityExperience />
 
-        <section className="work chapter section-shell" id="work" aria-labelledby="work-title">
-          <div className="section-intro"><p className="eyebrow">02 / THE PROOF</p><Reveal><h2 id="work-title">IDEAS,<br /><em>SHIPPED.</em></h2></Reveal><p>Selected projects that show what I enjoy building.</p></div>
-          <FeaturedProjectCarousel projects={featured} />
-          <Link className="all-work-link" href="/work">ALL {visibleProjects.length} PROJECTS <span>{String(visibleProjects.length).padStart(2, "0")}</span> ↗</Link>
-        </section>
+        <FeaturedProjectCarousel projects={featured} />
 
         <BehindTheBuild />
 
@@ -81,4 +94,3 @@ export default function Home() {
     </>
   );
 }
-

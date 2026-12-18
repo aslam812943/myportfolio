@@ -13,7 +13,7 @@ import type { Project } from "@/data/projects";
 export function LiveProjectPreview({ project, isPhone, deferUntilVisible = false }: { project: Project; isPhone: boolean; deferUntilVisible?: boolean }) {
   const windowRef = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
-  const startsLoaded = !project.previewImage && !deferUntilVisible;
+  const startsLoaded = !project.externalPreview && !project.previewImage && !deferUntilVisible;
   const [requested, setRequested] = useState(startsLoaded);
   const [status, setStatus] = useState<"idle" | "loading" | "loaded" | "unavailable">(startsLoaded ? "loading" : "idle");
   const viewportWidth = isPhone ? 390 : 1280;
@@ -29,13 +29,14 @@ export function LiveProjectPreview({ project, isPhone, deferUntilVisible = false
   }, []);
 
   const request = () => {
+    if (project.externalPreview) return;
     setRequested(true);
     setStatus((current) => current === "idle" ? "loading" : current);
   };
 
   // Projects without a screenshot keep the previous behaviour: load the live site once it is near the viewport.
   useEffect(() => {
-    if (poster || requested) return;
+    if (project.externalPreview || poster || requested) return;
     const element = windowRef.current;
     if (!element) return;
     const observer = new IntersectionObserver(([entry]) => {
@@ -45,7 +46,7 @@ export function LiveProjectPreview({ project, isPhone, deferUntilVisible = false
     }, { rootMargin: "300px" });
     observer.observe(element);
     return () => observer.disconnect();
-  }, [poster, requested]);
+  }, [project.externalPreview, poster, requested]);
 
   useEffect(() => {
     if (status !== "loading") return;
@@ -77,7 +78,8 @@ export function LiveProjectPreview({ project, isPhone, deferUntilVisible = false
       onLoad={() => setStatus("loaded")}
       onError={() => setStatus("unavailable")}
     />}
-    {poster && status === "idle" && <button type="button" className="editorial-poster-cta" onClick={request}>
+    {project.externalPreview && <a className="editorial-poster-cta" href={project.liveUrl} target="_blank" rel="noopener noreferrer">VISIT WEBSITE <ArrowUpRight size={14} /></a>}
+    {poster && !project.externalPreview && status === "idle" && <button type="button" className="editorial-poster-cta" onClick={request}>
       <MousePointerClick size={14} aria-hidden="true" />{isPhone ? "TAP TO TRY IT LIVE" : "TRY THE LIVE SITE"}
     </button>}
     {poster && status === "loading" && <span className="editorial-poster-cta is-loading" role="status"><span className="editorial-loading-spinner" aria-hidden="true" />LOADING LIVE SITE</span>}

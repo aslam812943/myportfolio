@@ -26,7 +26,7 @@ Publish archives outside the source checkout or under its ignored `outputs/` dir
 
 `scripts/sites-env.mjs` preserves the caller's HOME, npm cache, proxy, XDG, and temporary-directory configuration while defaulting Wrangler and Miniflare state to the checkout. If npm reports an unwritable cache, select a writable path with `npm_config_cache` for that install. The `dev` and `start` scripts also keep Wrangler logs inside the checkout. Generated `.sites-runtime/` and `.wrangler/` directories are disposable and ignored by Git.
 
-On portable, `npm run dev` uses `vinext dev` with HMR, starting at port 5173. Vinext records the running server in ignored `.vinext/` state, rejects an ordinary duplicate launch, and recovers stale state after a stopped process; exactly simultaneous starts can race. Pass `--port <port>` or `--hostname <host>` after `npm run dev --` when needed; keep portable previews on loopback.
+On Windows, `npm run dev` starts Next.js with Webpack at http://127.0.0.1:5173 for local UI development. Use `npm run dev:sites` for Vinext, Cloudflare bindings and simulated sign-in. Other portable platforms use Vinext by default. Pass `--port <port>` or `--hostname <host>` after `npm run dev --` when needed. Keep portable previews on loopback.
 
 For browser QA on managed Linux, use `sites-preview start`. The project's dev script runs Vite and accepts the supervisor's `--host 0.0.0.0 --port 4173 --strictPort` arguments. The internal browser uses `http://terminal.local:4173/`; it is not a user-facing URL. The supervisor owns the preview lifecycle. The ignored local profile survives the supervisor's cleared process environment.
 
@@ -118,7 +118,7 @@ Replace the filename with the pending migration and `DB` with your D1 binding na
 ## Diagnostic Commands
 
 - `npm run install:ci`: perform the one locked dependency install
-- `npm run dev`: start the Vite/Vinext development server
+- `npm run dev` starts local development. Use `npm run dev:sites` for the Sites runtime.
 - `npm run build`: build the deployable Sites artifact
 - `npm run start`: preview the built Worker locally with D1/R2 support
 - `npm run db:generate`: generate Drizzle migrations after schema changes

@@ -12,7 +12,7 @@ export type Project = {
   name: string;
   category: string;
   projectType?: string;
-  year: string;
+  year?: string;
   summary: string;
   overview: string;
   challenge: string;
@@ -26,6 +26,7 @@ export type Project = {
   screenshots: ProjectScreenshot[];
   video?: string;
   liveUrl: string;
+  externalPreview?: boolean;
   githubUrl?: string;
   featured: boolean;
   hidden?: boolean;
@@ -35,6 +36,29 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "01",
+    slug: "getinvites",
+    name: "GetInvites.in",
+    category: "My product · Live",
+    projectType: "Self-service invitation website builder",
+    summary: "I built GetInvites.in to create wedding and birthday invitation websites. Choose a theme, add your details, pay online for premium designs and share a link on WhatsApp.",
+    overview: "GetInvites.in is my live product. Hosts can build an invitation website themselves and see how it will look on a guest’s phone before they share it.",
+    challenge: "Hosts need to see their own names, photos and event details in a design before deciding whether to buy it.",
+    approach: "I connected the theme gallery, editor and phone preview in one flow. People can customise a design for free. For premium invitations, integrated checkout sits at the point of sharing.",
+    learning: "The phone preview has two jobs. It helps hosts compare themes and gives them a final check of what their guests will see.",
+    features: ["Wedding and birthday themes", "Custom names, photos and event details", "Phone previews before payment", "Integrated online checkout for premium themes", "Shareable invitation links and WhatsApp replies"],
+    techStack: ["Next.js", "Online payments", "WhatsApp sharing"],
+    heroImage: "/projects/getinvites-home.png",
+    previewImage: "/projects/getinvites-home.webp",
+    screenshots: [
+      { src: "/projects/getinvites-home.png", alt: "GetInvites.in design gallery with three wedding invitation themes", label: "Invitation builder", width: 1680, height: 900 },
+    ],
+    liveUrl: "https://getinvites.in/",
+    externalPreview: true,
+    featured: true,
+    status: "verified",
+  },
+  {
+    id: "02",
     slug: "openlaw",
     name: "OpenLaw",
     category: "Legal technology",
@@ -60,28 +84,29 @@ export const projects: Project[] = [
   },
   {
     id: "03",
-    slug: "point-management",
-    name: "Point Management",
-    category: "Web application",
-    year: "Year to confirm",
-    summary: "DuffPoints is a team points platform with a season leaderboard, category rankings, schedules and team registration paths.",
-    overview: "The live DuffPoints deployment presents ranked teams and a navigation path for the leaderboard, full overview, schedule, team registration and administration.",
-    challenge: "Make team standings and current season information easy to scan.",
-    approach: "Pending repository or owner notes.",
-    features: ["Season leaderboard", "Style 1 and Style 2 rankings", "Schedule and team registration navigation", "Admin navigation"],
-    techStack: ["Technology verification pending"],
-    heroImage: "/projects/point-home.png",
-    previewImage: "/projects/point-home.webp",
+    slug: "ajmal-portfolio",
+    name: "Ajmal’s Portfolio",
+    category: "Creative portfolio",
+    projectType: "Cinematographer’s portfolio website",
+    summary: "I built a cinematic portfolio for Ajmal Maithani. Visitors can watch his brand films, explore wedding work and book a shoot.",
+    overview: "Ajmal shoots across Kerala and the Gulf. The site brings his films, services and booking details together so clients can find work that matches their brief.",
+    challenge: "A first-time visitor needs to get a feel for Ajmal’s style while finding the right service and a way to contact him.",
+    approach: "I used a camera viewfinder as the visual starting point. A moving reel introduces Ajmal’s work, while direct links lead to his films, services and booking form.",
+    learning: "A strong opening reel can set the mood while a clearly visible booking link gives returning clients a shortcut.",
+    features: ["Cinematic opening reel", "Brand films and wedding work", "Services and gear", "Local times across markets", "Shoot enquiries"],
+    techStack: ["Responsive layouts", "Video playback"],
+    heroImage: "/projects/ajmal-home.png",
+    previewImage: "/projects/ajmal-home.webp",
     screenshots: [
-      { src: "/projects/point-home.png", alt: "DuffPoints desktop season leaderboard with ranked teams", label: "Season leaderboard", width: 1440, height: 900 },
-      { src: "/projects/point-mobile.png", alt: "DuffPoints mobile leaderboard with team summary cards", label: "Mobile leaderboard" },
+      { src: "/projects/ajmal-home.png", alt: "Ajmal Maithani portfolio desktop home page with cinematic opening reel", label: "Desktop home" },
+      { src: "/projects/ajmal-mobile.png", alt: "Ajmal Maithani portfolio mobile home page", label: "Mobile home" },
     ],
-    liveUrl: "https://point-management-ebon.vercel.app/",
+    liveUrl: "https://ajmal-folio.vercel.app/",
     featured: true,
-    status: "partially-verified",
+    status: "verified",
   },
   {
-    id: "02",
+    id: "04",
     slug: "wine-heaven",
     name: "Wine Heaven",
     category: "E-commerce",
@@ -106,30 +131,29 @@ export const projects: Project[] = [
     status: "verified",
   },
   {
-    id: "06",
-    slug: "ajmal-portfolio",
-    name: "Ajmal Portfolio",
-    category: "Creative portfolio",
+    id: "05",
+    slug: "point-management",
+    name: "Point Management",
+    category: "Web application",
     year: "Year to confirm",
-    summary: "A live portfolio presentation centered on visual work. Photography authorship is intentionally not claimed.",
-    overview: "A visual portfolio deployment with editorial intent.",
-    challenge: "Present image-led work while preserving clarity across viewport sizes.",
-    approach: "Verified implementation notes are pending source access.",
-    features: ["Image-led presentation", "Responsive live deployment"],
+    summary: "DuffPoints is a team points platform with a season leaderboard, category rankings, schedules and team registration paths.",
+    overview: "The live DuffPoints deployment presents ranked teams and a navigation path for the leaderboard, full overview, schedule, team registration and administration.",
+    challenge: "Make team standings and current season information easy to scan.",
+    approach: "Pending repository or owner notes.",
+    features: ["Season leaderboard", "Style 1 and Style 2 rankings", "Schedule and team registration navigation", "Admin navigation"],
     techStack: ["Technology verification pending"],
-    heroImage: "/projects/ajmal-home.png",
-    previewImage: "/projects/ajmal-home.webp",
+    heroImage: "/projects/point-home.png",
+    previewImage: "/projects/point-home.webp",
     screenshots: [
-      { src: "/projects/ajmal-home.png", alt: "Ajmal Maithani portfolio desktop home page with editorial portrait presentation", label: "Desktop home" },
-      { src: "/projects/ajmal-mobile.png", alt: "Ajmal Maithani portfolio mobile home page", label: "Mobile home" },
+      { src: "/projects/point-home.png", alt: "DuffPoints desktop season leaderboard with ranked teams", label: "Season leaderboard", width: 1440, height: 900 },
+      { src: "/projects/point-mobile.png", alt: "DuffPoints mobile leaderboard with team summary cards", label: "Mobile leaderboard" },
     ],
-    liveUrl: "https://ajmal-folio.vercel.app/",
+    liveUrl: "https://point-management-ebon.vercel.app/",
     featured: false,
-    hidden: true,
     status: "partially-verified",
   },
   {
-    id: "04",
+    id: "06",
     slug: "dream-wedding",
     name: "Dream Wedding",
     category: "Creative web experience",
@@ -149,11 +173,11 @@ export const projects: Project[] = [
       { src: "/projects/wedding-mobile.png", alt: "Dream Wedding mobile invitation opening screen", label: "Mobile invitation", width: 390, height: 844 },
     ],
     liveUrl: "https://dream-wedding-web.vercel.app/",
-    featured: true,
+    featured: false,
     status: "partially-verified",
   },
   {
-    id: "05",
+    id: "07",
     slug: "moneymate",
     name: "MoneyMate",
     category: "Personal finance / Full stack",
@@ -178,10 +202,5 @@ export const projects: Project[] = [
   },
 ];
 
-const projectOrder = ["openlaw", "wine-heaven", "point-management", "dream-wedding", "moneymate"];
-
-export const visibleProjects = projects
-  .filter((project) => !project.hidden)
-  .sort((first, second) => projectOrder.indexOf(first.slug) - projectOrder.indexOf(second.slug));
+export const visibleProjects = projects.filter((project) => !project.hidden);
 export const getProject = (slug: string) => visibleProjects.find((project) => project.slug === slug);
-

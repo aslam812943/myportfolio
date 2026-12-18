@@ -44,7 +44,7 @@ export function BuildJourney() {
     };
   }, []);
 
-  if (overExpertise || active === chapters.length - 1) return null;
+  if (overExpertise || chapters[active].id === "work" || active === chapters.length - 1) return null;
 
   return (
     <aside className={`build-journey ${active === 1 ? "is-curiosity" : ""}`} aria-label="Build Log chapter progress">

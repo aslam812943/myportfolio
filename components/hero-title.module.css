@@ -1,0 +1,61 @@
+/* Keep the original words in flow so both roles share the same line breaks. */
+.word {
+  position: relative;
+  white-space: nowrap;
+}
+.design {
+  position: absolute;
+  inset: 50% auto auto 0;
+  translate: 0 -50%;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+}
+.selection {
+  position: relative;
+  color: var(--accent-light);
+  background: linear-gradient(transparent 14%, #92b6a421 14% 86%, transparent 86%);
+}
+.selection::before {
+  content: "";
+  position: absolute;
+  inset: 15% -.065em;
+  border: 1px solid var(--accent);
+  --node: linear-gradient(var(--accent-light) 0 0);
+  background: var(--node) left top, var(--node) right top,
+    var(--node) left bottom, var(--node) right bottom;
+  background-repeat: no-repeat;
+  background-size: .075em .075em;
+}
+.selection svg {
+  position: absolute;
+  width: .36em;
+  height: .36em;
+  bottom: 11%;
+  right: -.23em;
+  fill: var(--accent-light);
+  stroke: var(--bg);
+  stroke-width: 1.5;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .code, .design, .selection svg {
+    animation: developer 15s var(--ease) infinite both;
+    animation-delay: calc(var(--intro-hold) + .05s);
+  }
+  .design { animation-name: designer; }
+  .selection svg { animation-name: select; }
+}
+@keyframes developer {
+  0%, 26%, 61%, 100% { opacity: 1; }
+  28%, 59% { opacity: 0; }
+}
+@keyframes designer {
+  0%, 27% { opacity: 0; transform: translateY(.24em); }
+  31%, 58% { opacity: 1; transform: translateY(0); }
+  60%, 100% { opacity: 0; transform: translateY(-.06em); }
+}
+@keyframes select {
+  0%, 30% { opacity: 0; transform: translate(.45em, -.06em); }
+  34%, 58% { opacity: 1; transform: none; }
+  60%, 100% { opacity: 0; }
+}
